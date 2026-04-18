@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('partials/head') %>
+  <title><%= title %> — Контакты</title>
+</head>
+<body>
+<%- include('partials/header', { user, activePage }) %>
+<main>
+  <section class="contact">
+    <h2>Главный офис</h2>
+    <div class="about-content">
+      <p><strong>Адрес:</strong> г. Хельсинки, ул. Маннергейма, 5-7, офис 123</p>
+      <p><strong>График работы:</strong> Пн–Пт: 10:00–19:00</p>
+      <p><strong>Телефон:</strong> +358 40 123 4567</p>
+      <p><strong>Email:</strong> info@fashionstore.fi</p>
+      <p><strong>Техническая поддержка:</strong> support@fashionstore.fi</p>
+    </div>
+  </section>
+  <section class="contact">
+    <h2>Магазин в Санкт-Петербурге</h2>
+    <div class="about-content">
+      <p><strong>Адрес:</strong> г. Санкт-Петербург, Невский проспект, д. 45</p>
+      <p><strong>График работы:</strong> Ежедневно: 11:00–20:00</p>
+      <p><strong>Телефон:</strong> +7 (812) 123-45-67</p>
+      <p><strong>Email:</strong> spb@fashionstore.fi</p>
+      <p><strong>Поддержка:</strong> spb-support@fashionstore.fi</p>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

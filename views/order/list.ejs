@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('../partials/head') %>
+  <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+  <section style="max-width:1000px;margin:0 auto;padding:40px 20px;">
+    <h2 class="new-arrivals-title">Мои заказы</h2>
+    <% if (orders.length === 0) { %>
+      <p style="text-align:center;color:#999;">У вас пока нет заказов.</p>
+    <% } %>
+    <% orders.forEach(function(o) { %>
+      <div class="about-content" style="margin-bottom:15px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <strong>Заказ #<%= o.id %></strong>
+            <span style="color:#667eea;margin-left:10px;"><%= o.status %></span>
+            <span style="margin-left:10px;"><%= o.total %> ₽</span>
+          </div>
+          <a href="/orders/<%= o.id %>" style="color:#3498db;">Подробнее →</a>
+        </div>
+        <% if (o.user) { %>
+          <div style="font-size:13px;color:#999;margin-top:5px;">
+            Покупатель: <%= o.user.name %>
+          </div>
+        <% } %>
+        <div style="font-size:12px;color:#999;">
+          <%= new Date(o.createdAt).toLocaleDateString('ru-RU') %>
+        </div>
+      </div>
+    <% }); %>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../partials/head') %>
+    <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+    <section style="max-width:800px;margin:0 auto;padding:40px 20px;">
+        <% if (!product) { %>
+            <p>Товар не найден.</p>
+        <% } else { %>
+            <h2 class="new-arrivals-title"><%= product.name %></h2>
+            <div class="about-content">
+                <% if (product.imageUrl) { %>
+                    <img src="<%= product.imageUrl %>" alt="<%= product.name %>" style="max-width:400px;border-radius:10px;">
+                <% } %>
+                <p><strong>Артикул:</strong> <%= product.article %></p>
+                <p><strong>Цена:</strong> <%= product.price %> ₽</p>
+                <p><strong>Описание:</strong> <%= product.description %></p>
+                <% if (product.category) { %>
+                    <p><strong>Категория:</strong> <%= product.category.name %></p>
+                <% } %>
+                <% if (product.reviews && product.reviews.length > 0) { %>
+                    <h3>Отзывы покупателей</h3>
+                    <% product.reviews.forEach(function(r) { %>
+                        <div class="review-item" style="margin-bottom:10px;">
+                    <span style="color:#f39c12;">
+                        <%= '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) %>
+                    </span>
+                            <p><%= r.text %></p>
+                        </div>
+                    <% }); %>
+                <% } %>
+                <div style="margin-top:20px;">
+                    <a href="/products/<%= product.id %>/edit" class="edit-btn" style="text-decoration:none;padding:10px 20px;">
+                        Редактировать товар
+                    </a>
+                    <a href="/products" style="margin-left:10px;">
+                        Вернуться в каталог
+                    </a>
+                </div>
+            </div>
+        <% } %>
+    </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('../partials/head') %>
+  <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+  <section class="contact" style="max-width:600px;margin:0 auto;">
+    <h2>Редактирование товара</h2>
+    <form method="POST" action="/products/<%= product.id %>/edit" enctype="multipart/form-data">
+      <label>Название товара</label>
+      <input type="text" name="name" value="<%= product.name %>" required>
+      <label>Цена (₽)</label>
+      <input type="number" name="price" step="0.01" value="<%= product.price %>" required>
+      <label>Описание</label>
+      <textarea name="description" rows="3"><%= product.description %></textarea>
+      <label>Загрузить новое изображение</label>
+      <input type="file" name="image" accept="image/*">
+      <% if (product.imageUrl) { %>
+        <p>Текущее: <img src="<%= product.imageUrl %>" style="max-width:100px;"></p>
+      <% } %>
+      <input type="hidden" name="image" value="<%= product.image %>">
+      <label>Категория</label>
+      <select name="categoryId" required style="display:block;width:100%;padding:12px;margin:12px 0;border:1px solid #ccc;border-radius:6px;">
+        <% categories.forEach(function(c) { %>
+          <option value="<%= c.id %>" <%= product.categoryId === c.id ? 'selected' : '' %>>
+            <%= c.name %>
+          </option>
+        <% }); %>
+      </select>
+      <input type="submit" value="Сохранить изменения">
+    </form>
+    <p style="text-align:center;margin-top:15px;">
+      <a href="/products/<%= product.id %>">← Вернуться к товару</a>
+    </p>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

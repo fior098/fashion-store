@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('../partials/head') %>
+  <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+  <section style="max-width:1000px;margin:0 auto;padding:40px 20px;">
+    <h2 class="new-arrivals-title">Пользователи</h2>
+    <div style="text-align:center;margin-bottom:20px;">
+      <a href="/users/add" class="session-btn" style="padding:10px 20px;font-size:15px;border-radius:8px;text-decoration:none;">
+        Добавить пользователя
+      </a>
+    </div>
+    <% if (users.length === 0) { %>
+      <p style="text-align:center;color:#999;">Пользователей пока нет.</p>
+    <% } %>
+    <% users.forEach(function(u) { %>
+      <div class="about-content" style="margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong><%= u.name %></strong>
+          <span style="color:#666;margin-left:10px;"><%= u.email %></span>
+          <span style="color:#999;margin-left:10px;font-size:13px;">(<%= u.role %>)</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="/users/<%= u.id %>/edit" class="edit-btn" style="text-decoration:none;font-size:12px;padding:6px 12px;">
+            Редактировать
+          </a>
+          <form method="POST" action="/users/<%= u.id %>/delete" style="margin:0;" onsubmit="return confirm('Вы уверены, что хотите удалить этого пользователя?')">
+            <button type="submit" class="del-btn" style="font-size:12px;padding:6px 12px;">Удалить</button>
+          </form>
+        </div>
+      </div>
+    <% }); %>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

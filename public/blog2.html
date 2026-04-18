@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js"></script>
+</head>
+<body>
+<header>
+    <div class="top-row">
+        <div class="logo"><img src="images/logo.jpg" alt="Логотип магазина"></div>
+        <div class="title">Магазин Моды</div>
+    </div>
+    <nav>
+        <a href="index2.html">Главная</a>
+        <a href="products2.html">Товары</a>
+        <a href="about2.html">О нас</a>
+        <a href="reviews2.html">Мои отзывы</a>
+        <a href="blog2.html">Блог</a>
+        <a href="contacts2.html">Контакты</a>
+    </nav>
+</header>
+
+<main>
+    <section class="blog-section">
+        <h1 class="new-arrivals-title">Блог о моде</h1>
+        <p>Здесь вы найдете свежие статьи о трендах, стилях и новинках сезона.</p>
+
+        <div id="loader" class="loader">
+            <div class="spinner"></div>
+            <p>Загрузка постов...</p>
+        </div>
+
+        <div id="error" class="error-message" style="display: none;"></div>
+
+        <div id="postsContainer" class="products"></div>
+
+        <div id="emptyPosts" class="empty-message" style="display: none;">
+            <p>Посты не загружены. Попробуйте обновить страницу.</p>
+        </div>
+    </section>
+</main>
+
+<template id="postTemplate">
+    <div class="product-card">
+        <h3 class="product-title"></h3>
+        <p class="product-desc"></p>
+        <span class="post-date"></span>
+    </div>
+</template>
+
+<footer>
+    <p>© 2025 Магазин Моды</p>
+</footer>
+
+<script src="scripts/api-blog.js"></script>
+</body>
+</html>

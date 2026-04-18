@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('partials/head') %>
+  <title><%= title %> — Мода на каждый день</title>
+</head>
+<body>
+<%- include('partials/header', { user, activePage }) %>
+<main>
+  <section class="new-arrivals">
+    <h2 class="new-arrivals-title">Новинки сезона</h2>
+    <div class="products">
+      <% newArrivals.forEach(function(item) { %>
+        <%- include('partials/product-card', item) %>
+      <% }); %>
+    </div>
+  </section>
+  <section class="about-store">
+    <div class="about-content">
+      <h2>О магазине</h2>
+      <p>Магазин «Мода на каждый день» был основан более 10 лет назад и с тех пор является одним из лидеров розничной торговли одеждой и аксессуарами.</p>
+      <p>Наша миссия — сделать моду доступной каждому, сохраняя высокое качество товаров и следуя последним мировым тенденциям.</p>
+      <ul>
+        <li>Большой выбор одежды и обуви</li>
+        <li>Доставка по всей Европе</li>
+        <li>Постоянные акции и распродажи</li>
+        <li>Только проверенные поставщики</li>
+      </ul>
+    </div>
+  </section>
+  <aside class="reviews">
+    <h2>Что говорят наши покупатели</h2>
+    <div class="reviews-grid">
+      <div class="review-column">
+        <% reviewsList.slice(0, 2).forEach(function(r) { %>
+          <%- include('partials/review-card', r) %>
+        <% }); %>
+      </div>
+      <div class="review-column">
+        <% reviewsList.slice(2, 4).forEach(function(r) { %>
+          <%- include('partials/review-card', r) %>
+        <% }); %>
+      </div>
+    </div>
+  </aside>
+  <section class="contact">
+    <h2>Связаться с нами</h2>
+    <form action="#" method="post">
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <textarea name="message" rows="4" placeholder="Ваше сообщение" required></textarea>
+      <input type="submit" value="Отправить сообщение">
+    </form>
+  </section>
+  <section class="code-example">
+    <h2>Пример кода</h2>
+    <pre><code><h1>Привет, мир!</h1>
+<p>Это пример текста на странице.</p></code></pre>
+  </section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

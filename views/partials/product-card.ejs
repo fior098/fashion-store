@@ -1,0 +1,16 @@
+<article class="product-card">
+    <%
+    var resolvedImageUrl = (typeof imageUrl !== 'undefined' && imageUrl)
+            ? imageUrl
+            : (typeof image !== 'undefined' && image ? image : null);
+    %>
+    <% if (resolvedImageUrl) { %>
+        <img src="<%= resolvedImageUrl %>" alt="<%= alt || title %>">
+    <% } else { %>
+        <img src="https://via.placeholder.com/300x200?text=No+Image" alt="<%= alt || title %>">
+    <% } %>
+    <div class="product-title"><%= title %></div>
+    <% if (desc) { %>
+        <div class="product-desc"><%= desc %></div>
+    <% } %>
+</article>

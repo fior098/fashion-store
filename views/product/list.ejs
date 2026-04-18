@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('../partials/head') %>
+  <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+  <section style="max-width:1200px;margin:0 auto;padding:40px 20px;">
+    <h2 class="new-arrivals-title">Каталог товаров</h2>
+    <div style="text-align:center;margin-bottom:20px;">
+      <a href="/products/add" class="session-btn" style="padding:10px 20px;font-size:15px;border-radius:8px;text-decoration:none;">
+        Добавить товар
+      </a>
+    </div>
+    <div class="products">
+      <% if (products.length === 0) { %>
+        <p style="text-align:center;color:#999;">Товаров пока нет.</p>
+      <% } %>
+      <% products.forEach(function(p) { %>
+        <%- include('../partials/product-card', {
+        id: p.id,
+        title: p.name,
+        desc: p.description,
+        image: p.image,
+        imageUrl: p.imageUrl,
+        alt: p.name
+        }) %>
+        <div style="margin-top:10px;text-align:center;">
+          <div style="font-weight:bold;font-size:18px;"><%= p.price %> ₽</div>
+          <div style="font-size:12px;color:#999;margin-top:4px;">Артикул: <%= p.article %></div>
+          <% if (p.category) { %>
+            <div style="font-size:12px;color:#667eea;margin-top:2px;"><%= p.category.name %></div>
+          <% } %>
+          <div style="margin-top:10px;display:flex;gap:8px;justify-content:center;">
+            <a href="/products/<%= p.id %>/edit" class="edit-btn" style="text-decoration:none;text-align:center;font-size:12px;padding:6px 12px;">
+              Редактировать
+            </a>
+            <form method="POST" action="/products/<%= p.id %>/delete" style="margin:0;" onsubmit="return confirm('Вы уверены, что хотите удалить этот товар?')">
+              <button type="submit" class="del-btn" style="font-size:12px;padding:6px 12px;">Удалить</button>
+            </form>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+<script src="/scripts/sse-toast.js"></script>
+</body>
+</html>

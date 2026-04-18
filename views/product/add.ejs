@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('../partials/head') %>
+  <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+  <section class="contact" style="max-width:600px;margin:0 auto;">
+    <h2>Добавление нового товара</h2>
+    <form method="POST" action="/products" enctype="multipart/form-data">
+      <label>Название товара</label>
+      <input type="text" name="name" required>
+      <label>Артикул</label>
+      <input type="text" name="article" required>
+      <label>Цена (₽)</label>
+      <input type="number" name="price" step="0.01" required>
+      <label>Описание</label>
+      <textarea name="description" rows="3"></textarea>
+      <label>Загрузить изображение</label>
+      <input type="file" name="image" accept="image/*">
+      <label>Или ссылка на изображение</label>
+      <input type="text" name="image" placeholder="/images/1.jpg">
+      <label>Категория</label>
+      <select name="categoryId" required style="display:block;width:100%;padding:12px;margin:12px 0;border:1px solid #ccc;border-radius:6px;">
+        <% categories.forEach(function(c) { %>
+          <option value="<%= c.id %>"><%= c.name %></option>
+        <% }); %>
+      </select>
+      <input type="submit" value="Добавить товар">
+    </form>
+    <p style="text-align:center;margin-top:15px;">
+      <a href="/products">← Вернуться в каталог</a>
+    </p>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

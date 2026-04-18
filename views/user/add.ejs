@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('../partials/head') %>
+  <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+  <section class="contact" style="max-width:500px;margin:0 auto;">
+    <h2>Добавление пользователя</h2>
+    <form method="POST" action="/users">
+      <label>Имя</label>
+      <input type="text" name="name" required>
+      <label>Email</label>
+      <input type="email" name="email" required>
+      <label>Пароль</label>
+      <input type="password" name="password" required>
+      <input type="submit" value="Создать пользователя">
+    </form>
+    <p style="text-align:center;margin-top:15px;">
+      <a href="/users">← Вернуться к списку пользователей</a>
+    </p>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

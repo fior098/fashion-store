@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('partials/head') %>
+    <title>Регистрация</title>
+</head>
+<body>
+<header style="padding: 24px 0; border-bottom: 1px solid #e5e7eb; margin-bottom: 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px;">
+            <a href="/" style="font-size: 24px; font-weight: 700; color: #111827; text-decoration: none;">
+                Мода на каждый день
+            </a>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="contact" style="max-width:400px;margin:0 auto;">
+        <h2>Регистрация</h2>
+        <form id="registerForm" onsubmit="handleRegister(event)">
+            <label>Email</label>
+            <input type="email" id="email" required>
+            <label>Пароль (минимум 6 символов)</label>
+            <input type="password" id="password" required minlength="6">
+            <label>Подтвердите пароль</label>
+            <input type="password" id="confirmPassword" required minlength="6">
+            <input type="submit" value="Зарегистрироваться">
+        </form>
+        <p style="text-align:center;margin-top:15px;">
+            Уже есть аккаунт? <a href="/login">Войти</a>
+        </p>
+    </section>
+</main>
+<%- include('partials/footer') %>
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+  import { getAuth, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBUJ_urcOGg-gvEfrfiprmxPS50yI59MZU",
+    authDomain: "fashion-store-auth-9adc5.firebaseapp.com",
+    projectId: "fashion-store-auth-9adc5",
+    storageBucket: "fashion-store-auth-9adc5.firebasestorage.app",
+    messagingSenderId: "152810985335",
+    appId: "1:152810985335:web:4c910a76e689adc7cff372",
+    measurementId: "G-6XGKGE149J"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.handleRegister = async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if (password !== confirmPassword) {
+      alert('Пароли не совпадают');
+      return;
+    }
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const token = await userCredential.user.getIdToken();
+
+      localStorage.setItem('firebaseToken', token);
+      document.cookie = `firebaseToken=${token}; path=/; max-age=3600; SameSite=Lax`;
+
+      const res = await fetch('/auth/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = '/';
+      } else {
+        alert('Ошибка: ' + data.error);
+      }
+    } catch (error) {
+      console.error('Registration error:', error);
+      alert('Ошибка регистрации: ' + error.message);
+    }
+  }
+</script>
+</body>
+</html>

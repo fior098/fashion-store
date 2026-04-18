@@ -1,0 +1,10 @@
+<article class="review-item">
+    <% if (image) { %>
+        <img src="<%= image %>"
+             alt="<%= alt || 'Отзыв' %>"
+             style="width: 56px; height: 56px; object-fit: cover; border-radius: 50%;">
+    <% } %>
+    <% if (cite) { %>
+        <p class="review-msg"><%= cite %></p>
+    <% } %>
+</article>

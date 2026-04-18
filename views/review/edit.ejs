@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('../partials/head') %>
+  <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+  <section class="contact" style="max-width:600px;margin:0 auto;">
+    <h2>Редактирование отзыва</h2>
+    <form method="POST" action="/reviews/<%= review.id %>/edit">
+      <label>Оценка (от 1 до 5)</label>
+      <input type="number" name="rating" min="1" max="5" value="<%= review.rating %>" required>
+      <label>Текст отзыва</label>
+      <textarea name="text" rows="4" required minlength="10"><%= review.text %></textarea>
+      <input type="submit" value="Сохранить изменения">
+    </form>
+    <p style="text-align:center;margin-top:15px;">
+      <a href="/reviews">← Вернуться к списку отзывов</a>
+    </p>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

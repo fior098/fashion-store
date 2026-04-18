@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../partials/head') %>
+    <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+    <section style="max-width:800px;margin:0 auto;padding:40px 20px;">
+        <% if (!order) { %>
+            <p>Заказ не найден.</p>
+        <% } else { %>
+            <h2 class="new-arrivals-title">Заказ #<%= order.id %></h2>
+            <div class="about-content">
+                <p><strong>Статус:</strong> <%= order.status %></p>
+                <p><strong>Сумма заказа:</strong> <%= order.total %> ₽</p>
+                <% if (order.user) { %>
+                    <p><strong>Покупатель:</strong> <%= order.user.name %> (<%= order.user.email %>)</p>
+                <% } %>
+                <p><strong>Дата создания:</strong> <%= new Date(order.createdAt).toLocaleDateString('ru-RU') %></p>
+                <% if (order.items && order.items.length > 0) { %>
+                    <h3>Состав заказа</h3>
+                    <table class="promo-table">
+                        <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th>Кол-во</th>
+                            <th>Цена</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <% order.items.forEach(function(i) { %>
+                            <tr>
+                                <td><%= i.product ? i.product.name : 'Товар #' + i.productId %></td>
+                                <td><%= i.quantity %></td>
+                                <td><%= i.price %> ₽</td>
+                            </tr>
+                        <% }); %>
+                        </tbody>
+                    </table>
+                <% } %>
+            </div>
+            <p style="margin-top:20px;">
+                <a href="/orders">← Вернуться к списку заказов</a>
+            </p>
+        <% } %>
+    </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

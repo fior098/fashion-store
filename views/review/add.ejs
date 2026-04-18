@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('../partials/head') %>
+  <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+  <section class="contact" style="max-width:600px;margin:0 auto;">
+    <h2>Написать отзыв</h2>
+    <form method="POST" action="/reviews">
+      <label>ID пользователя</label>
+      <input type="number" name="userId" required min="1">
+      <label>Товар</label>
+      <select name="productId" required style="display:block;width:100%;padding:12px;margin:12px 0;border:1px solid #ccc;border-radius:6px;">
+        <% products.forEach(function(p) { %>
+          <option value="<%= p.id %>"><%= p.name %> (<%= p.article %>)</option>
+        <% }); %>
+      </select>
+      <label>Оценка (от 1 до 5)</label>
+      <input type="number" name="rating" min="1" max="5" required>
+      <label>Текст отзыва</label>
+      <textarea name="text" rows="4" required minlength="10"></textarea>
+      <input type="submit" value="Опубликовать отзыв">
+    </form>
+    <p style="text-align:center;margin-top:15px;">
+      <a href="/reviews">← Вернуться к списку отзывов</a>
+    </p>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

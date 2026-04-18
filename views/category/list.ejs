@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('../partials/head') %>
+  <title><%= title %></title>
+</head>
+<body>
+<%- include('../partials/header', { user, activePage }) %>
+<main>
+  <section style="max-width:1000px;margin:0 auto;padding:40px 20px;">
+    <h2 class="new-arrivals-title">Категории товаров</h2>
+    <div style="text-align:center;margin-bottom:20px;">
+      <a href="/categories/add" class="session-btn" style="padding:10px 20px;font-size:15px;border-radius:8px;text-decoration:none;">
+        Добавить категорию
+      </a>
+    </div>
+    <% if (categories.length === 0) { %>
+      <p style="text-align:center;color:#999;">Категорий пока нет.</p>
+    <% } %>
+    <% categories.forEach(function(c) { %>
+      <div class="about-content" style="margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong><%= c.name %></strong>
+          <% if (c.description) { %>
+            <span style="color:#666;"> — <%= c.description %></span>
+          <% } %>
+          <span style="color:#999;font-size:13px;">
+                        (Товаров: <%= c.products ? c.products.length : 0 %>)
+                    </span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="/categories/<%= c.id %>/edit" class="edit-btn" style="text-decoration:none;font-size:12px;padding:6px 12px;">
+            Редактировать
+          </a>
+          <form method="POST" action="/categories/<%= c.id %>/delete" style="margin:0;" onsubmit="return confirm('Вы уверены, что хотите удалить эту категорию?')">
+            <button type="submit" class="del-btn" style="font-size:12px;padding:6px 12px;">Удалить</button>
+          </form>
+        </div>
+      </div>
+    <% }); %>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('partials/head') %>
+  <title><%= title %> — Блог</title>
+</head>
+<body>
+<%- include('partials/header', { user, activePage }) %>
+<main>
+  <section class="blog-section">
+    <h1 class="new-arrivals-title">Блог о моде</h1>
+    <p>Здесь мы делимся полезными статьями о модных трендах, советами по стилю и новостями из мира fashion.</p>
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+      <p>Загружаем статьи...</p>
+    </div>
+    <div id="error" class="error-message" style="display: none;"></div>
+    <div id="postsContainer" class="products"></div>
+    <div id="emptyPosts" class="empty-message" style="display: none;">
+      <p>Пока нет публикаций. Загляните позже.</p>
+    </div>
+  </section>
+</main>
+<template id="postTemplate">
+  <div class="product-card">
+    <h3 class="product-title"></h3>
+    <p class="product-desc"></p>
+    <span class="post-date"></span>
+  </div>
+</template>
+<%- include('partials/footer') %>
+<script src="/scripts/api-blog.js"></script>
+</body>
+</html>
